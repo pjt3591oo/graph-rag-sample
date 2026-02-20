@@ -14,9 +14,6 @@ VectorDB를 이용한 일반적인 RAG와 달리, Graph RAG는 데이터의 '관
   - `LangChain` 프레임워크와 로컬 LLM 구동기인 `Ollama`를 연동한 실용적인 예제입니다.
   - 로컬에서 구동되는 `glm-5:cloud` 모델을 사용하여, 그래프에서 검색된 컨텍스트를 바탕으로 실제 답변을 생성하는 과정을 보여줍니다.
 
-- **`requirements.txt`**:
-  - 프로젝트 실행에 필요한 파이썬 라이브러리 목록입니다.
-
 ## 지식 그래프 구조 (Mermaid)
 
 본 예제에서 사용하는 데이터의 관계는 다음과 같습니다.
@@ -43,18 +40,15 @@ graph TD
 ### 1. 사전 준비
 
 - Python 3.8 이상
-- `venv` (가상 환경 사용을 권장합니다)
+- [uv](https://github.com/astral-sh/uv) (파이썬 환경 관리 및 패키지 설치 도구)
+  - `pip install uv` 또는 `brew install uv` 등으로 설치할 수 있습니다.
 - [Ollama](https://ollama.com/) ( `graph_rag_ollama.py` 실행 시 필요)
 
 ### 2. 설치
 
 ```bash
-# 1. (선택사항) 가상 환경 생성 및 활성화
-python3 -m venv venv
-source venv/bin/activate
-
-# 2. 필요한 라이브러리 설치
-pip install -r graph_rag_playground/requirements.txt
+# 1. uv 가상 환경 생성 및 활성화
+$ uv sync
 ```
 
 ### 3. 예제 실행
@@ -64,7 +58,7 @@ pip install -r graph_rag_playground/requirements.txt
 `networkx` 기반의 기본 원리 시뮬레이션을 실행합니다.
 
 ```bash
-python graph_rag_playground/simple_graph_rag.py
+$ un run graph_rag_playground/simple_graph_rag.py
 ```
 
 #### 예제 2: LangChain + Ollama 연동 (실제 LLM 연동)
@@ -84,7 +78,7 @@ ollama pull glm-5:cloud
 **준비가 완료되면 스크립트를 실행합니다.**
 
 ```bash
-python graph_rag_playground/graph_rag_ollama.py
+$ uv run graph_rag_playground/graph_rag_ollama.py
 ```
 
 스크립트는 미리 정의된 몇 가지 질문을 통해, 그래프에 정보가 있을 때와 없을 때 LLM이 어떻게 반응하는지 보여줍니다.
