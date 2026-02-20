@@ -1,0 +1,12 @@
+[project]
+name = "graph-rag-playground"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "langchain-community>=0.4.1",
+    "langchain-core>=1.2.14",
+    "langchain-ollama>=1.0.1",
+    "networkx>=3.6.1",
+]
